@@ -1,0 +1,7 @@
+.bolt/
+node_modules/
+dist/
+*.zip
+.env
+Thumbs.db
+.DS_Store
