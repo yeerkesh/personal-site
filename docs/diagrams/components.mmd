@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph Hosting["InfinityFree htdocs (HTTPS)"]
+        ROOT["index.html<br/>language redirect"]
+        subgraph Pages["Language pages"]
+            KK["kk/*.html"]
+            RU["ru/*.html"]
+            EN["en/*.html"]
+        end
+        ERR["404.html"]
+        subgraph Assets["assets/"]
+            CSS["css/style.css"]
+            LANG["js/lang.js"]
+            NAV["js/nav.js"]
+            IMG["img/*.jpg"]
+        end
+    end
+    LS[("Browser localStorage<br/>lang")]
+    GH["GitHub<br/>external link"]
+    ROOT --> Pages
+    Pages --> CSS
+    Pages --> NAV
+    Pages --> LANG
+    Pages --> IMG
+    LANG --> LS
+    ROOT --> LS
+    Pages --> GH
+    Pages -. "unknown URL" .-> ERR

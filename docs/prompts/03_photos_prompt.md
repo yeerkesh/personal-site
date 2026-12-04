@@ -1,0 +1,7 @@
+# Bolt.new exchange 4: photos and marathon distance (sent verbatim)
+
+Make these changes in all three languages (kk, ru, en), keeping structure, design and navigation. Do not touch the Home page or any other page.
+1. Interests page, Cars section: remove the Mercedes AMG figure completely (image, caption, any reference to /assets/img/motorfest-mercedes.jpg). Keep the Audi R8 figure, but the image is now landscape: use /assets/img/motorfest-audi-r8.jpg with width 1200 and height 800, in a new frame class .photo-frame--wide (aspect-ratio 3 / 2, max-width 36rem, same radius and border as .photo-frame, centered). Keep the caption "Audi R8 at Motorfest. Photo taken by a friend." (translated). Change the intro sentence to "I am interested in cars. Below is a photo from Motorfest, taken by a friend." (translated, singular "photo").
+2. Interests page, Hiking section: after "I like hiking." add a figure with /assets/img/hiking.jpg (width 900, height 1200, loading lazy, existing .photo-frame style), alt text: "A hiker with a red backpack looking at a snow-covered mountain in the clouds" (translated), caption: "Hiking in the mountains." (translated). Do not mention any place name or date.
+3. Interests page, Running section: change the sentence to "I run regularly and completed the Almaty Marathon (42.2 km) on 27 September 2026." (translated; use "42,2" in kk and ru). Remove the TODO note element about checking the distance.
+4. Do not add any other photos, facts or text.

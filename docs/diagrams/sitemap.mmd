@@ -1,0 +1,13 @@
+flowchart TD
+    ROOT["/index.html<br/>language redirect"] --> KK["/kk/"]
+    ROOT --> RU["/ru/"]
+    ROOT --> EN["/en/"]
+    EN --> HOME["Home"]
+    EN --> EDU["Education"]
+    EN --> SUB["Subjects"]
+    EN --> INT["Interests and achievements"]
+    EN --> PRJ["Projects"]
+    EN --> PLN["Plans"]
+    EN --> CON["Contact and privacy"]
+    ERR["/404.html (kk / ru / en)"]
+    NOTE["/kk/ and /ru/ mirror /en/"] -.-> EN

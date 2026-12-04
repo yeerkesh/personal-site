@@ -51,3 +51,15 @@ Then open http://localhost:8000. (A server is needed so the `/kk/`, `/ru/`,
   skip-to-content link, `prefers-reduced-motion` respected.
 - The contact email does not appear in plain HTML and is built by JS, with a
   `<noscript>` fallback note.
+
+## Privacy rules
+No grades, student ID, phone, home address or documents are published. No analytics, cookies or trackers. The contact email is a public address built in the browser by `assets/js/contact.js`.
+
+## Licenses and credits
+- Code: written for this project (generated with Bolt.new and Claude, reviewed and edited by the author).
+- Icons: small inline SVGs drawn in the style of Feather Icons (MIT).
+- Fonts: system font stack, nothing external.
+- Photos: marathon photo purchased from the Almaty Marathon organizers (credit shown on the page); the hiking and Motorfest photos were taken by other people and are published with their permission.
+
+## History note
+The commit history was assembled on 2026-12-04 from saved snapshots of each real stage of work (first Bolt.new output, review fixes, photo changes, design pass). The commit dates therefore show the assembly date, not the original working dates. The AI log in `docs/ai_log.md` has the real sequence.
