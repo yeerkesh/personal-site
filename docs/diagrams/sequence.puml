@@ -1,0 +1,21 @@
+@startuml sequence
+skinparam defaultFontName Arial
+skinparam shadowing false
+title Changing the language on the Projects page
+actor Visitor as V
+participant "Page\n/ru/projects.html" as P
+participant "lang.js" as J
+database "localStorage" as L
+participant "Web server" as S
+V -> P : click "English"
+P -> J : onLanguageClick("en")
+J -> L : set lang = "en" (try/catch)
+P -> S : GET /en/projects.html
+alt page exists
+  S --> P : 200 OK, html lang="en"
+  P --> V : Projects page in English
+else page missing
+  S --> P : 404
+  P --> V : 404.html (kk / ru / en)
+end
+@enduml

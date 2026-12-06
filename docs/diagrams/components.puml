@@ -1,0 +1,32 @@
+@startuml components
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam linetype ortho
+title Component diagram
+actor Visitor
+node "InfinityFree htdocs (HTTPS)" {
+  component "index.html\nlanguage redirect" as ROOT
+  component "404.html" as ERR
+  folder "Language pages" as Pages {
+    component "kk/*.html" as KK
+    component "ru/*.html" as RU
+    component "en/*.html" as EN
+  }
+  folder "assets/" as A {
+    component "css/style.css" as CSS
+    component "js/lang.js" as LANG
+    component "js/nav.js" as NAV
+    component "js/reveal.js" as REV
+    component "js/contact.js" as CON
+    component "img/*.jpg" as IMG
+  }
+}
+database "localStorage\n(lang)" as LS
+Visitor --> ROOT
+ROOT --> Pages
+Pages --> A
+Pages ..> ERR : unknown URL
+LANG --> LS
+ROOT --> LS
+@enduml

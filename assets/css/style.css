@@ -206,13 +206,12 @@ a:hover {
   text-decoration: none;
 }
 
-/* Small mountain mark */
+/* Site icon (same as favicon) */
 .brand::before {
   content: "";
-  width: 1.6rem;
-  height: 1.1rem;
-  background: linear-gradient(135deg, var(--orange-500), #ff8a3d);
-  clip-path: polygon(0 100%, 34% 30%, 50% 55%, 70% 0, 100% 100%);
+  width: 1.9rem;
+  height: 1.9rem;
+  background: url("/assets/img/favicon.svg") center / contain no-repeat;
   transition: transform 0.4s var(--ease);
 }
 

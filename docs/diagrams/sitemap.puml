@@ -1,0 +1,32 @@
+@startuml sitemap
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam rectangleBorderColor #333333
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam ArrowColor #333333
+title Sitemap
+rectangle "/index.html\nlanguage redirect" as ROOT
+rectangle "/kk/" as KK
+rectangle "/ru/" as RU
+rectangle "/en/" as EN
+rectangle "Home" as HOME
+rectangle "Education" as EDU
+rectangle "Subjects" as SUB
+rectangle "Interests and\nachievements" as INT
+rectangle "Projects" as PRJ
+rectangle "Plans" as PLN
+rectangle "Contact and\nprivacy" as CON
+rectangle "/404.html\n(kk / ru / en)" as ERR
+ROOT --> KK
+ROOT --> RU
+ROOT --> EN
+EN --> HOME
+EN --> EDU
+EN --> SUB
+EN --> INT
+EN --> PRJ
+EN --> PLN
+EN --> CON
+note right of KK : /kk/ and /ru/ have\nthe same seven pages
+ROOT ..> ERR : unknown URL
+@enduml
