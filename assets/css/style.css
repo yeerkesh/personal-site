@@ -541,6 +541,11 @@ main > h1::before {
   margin-bottom: var(--s-3);
 }
 
+.card-grid .card h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  margin-bottom: var(--s-3);
+}
+
 .card-grid .card p {
   color: var(--ink-600);
   flex: 1;
@@ -925,24 +930,8 @@ figcaption {
   margin-top: var(--s-3);
 }
 
-.photo-stack {
-  display: grid;
-  gap: var(--s-4);
-}
 
-@media (min-width: 640px) {
-  .photo-stack {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
 
-.todo-note {
-  background: #fff4e0;
-  border: 1px solid #f0c36d;
-  border-radius: var(--radius-sm);
-  padding: var(--s-2) var(--s-3);
-  font-size: 0.9rem;
-}
 
 /* ---------- Plans timeline ---------- */
 
@@ -1683,4 +1672,82 @@ figcaption {
 
 .photo-pair {
   margin-top: var(--s-6);
+}
+
+/* ---------- Project card ---------- */
+
+.project-lead {
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  color: var(--ink-600);
+  max-width: 48rem;
+}
+
+.project-grid {
+  display: grid;
+  gap: var(--s-8);
+  margin: var(--s-8) 0;
+}
+
+@media (min-width: 860px) {
+  .project-grid {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+.project-grid h3 {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: var(--s-4);
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: var(--s-3);
+}
+
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.9rem;
+  height: 0.6rem;
+  background: var(--orange-500);
+  clip-path: polygon(0 100%, 34% 30%, 50% 55%, 70% 0, 100% 100%);
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.chips li {
+  margin: 0;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ink-950);
+  color: var(--snow-0);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.chips li:hover {
+  background: var(--orange-500);
+  color: var(--ink-950);
 }
