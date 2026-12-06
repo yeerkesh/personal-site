@@ -12,6 +12,7 @@ Rule: keep exact prompts and COMPLETE responses (screenshots or export). Fill th
 | 6 | TODO | Claude | Implementation and debugging | Design pass and 404 bug (invisible link text) | Hero, reveal.js, grid, timeline, 404 fix | Reveal animation blocked hover lift (CSS specificity); fixed by removing reveal classes after entrance | Reviewed code myself | Playwright screenshots, no console errors, no horizontal scroll |
 | 7 | TODO | Claude | Testing | T-01...T-18 test plan, traceability | docs/06_test_plan.md | | | |
 | 8 | TODO | (agent) | Agentic review | Review code against requirements, security, accessibility, maintainability | | | | |
+| 9 | 2026-12-06 | Claude (claude.ai project thread, Claude Opus 5.5) | Design / refactoring | "Change the site style to something better" (design-taste-frontend skill named by me; friend's site used only as a general quality bar, nothing copied) | New stylesheet "Alpine trail": contour-line backdrop, self-drawn elevation line, race-bib fact tiles, numbered cards, interests text beside photos, dark language gate, outlined 404, scroll progress line | Education page had invalid HTML (<li> inside <dl><div>); desktop menu wrapped with long Kazakh labels | Fixed fact lists to <ul> in kk/ru/en; desktop menu breakpoint moved to 1080 px | Headless Chrome screenshots of en/ru/kk at 390 px and 1366 px; content and facts unchanged |
 
 ## Agentic review results (need: 3 accepted, 1 corrected, 1 rejected, with evidence)
 TODO after review.

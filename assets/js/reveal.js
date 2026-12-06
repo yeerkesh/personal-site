@@ -3,9 +3,25 @@
   "use strict";
 
   var header = document.querySelector(".site-header");
+  var reduceMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Thin decorative progress line at the top of the page.
+  var bar = null;
+  if (header && !reduceMotion) {
+    bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+  }
+
   if (header) {
     var onScroll = function () {
       header.classList.toggle("is-scrolled", window.scrollY > 8);
+      if (bar) {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
