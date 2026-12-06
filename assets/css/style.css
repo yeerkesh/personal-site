@@ -599,7 +599,7 @@ main > h1::before {
 .hero.hero--split::before {
   content: "";
   position: absolute;
-  inset: -3rem -50vw 0;
+  inset: -3rem calc(50% - 50vw) 0;
   background-image: var(--contours);
   background-size: 640px 420px;
   opacity: 0.07;
@@ -1378,4 +1378,309 @@ figcaption {
   main > .card:has(> figure):nth-of-type(even) > figure {
     grid-column: 1;
   }
+}
+
+/* =========================================================
+   Home "route": one continuous scrolling story
+   ========================================================= */
+
+.scroll-cue {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .scroll-cue {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 4.25rem;
+    margin: 0 auto var(--s-8);
+    border: 2px solid var(--ink-950);
+    border-radius: 999px;
+  }
+
+  .scroll-cue span {
+    width: 6px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--orange-500);
+  }
+}
+
+.route {
+  position: relative;
+  margin: var(--s-16) 0 var(--s-24);
+}
+
+.route-head {
+  max-width: 44rem;
+  margin-bottom: var(--s-12);
+}
+
+.route-head h2,
+.section-title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  letter-spacing: -0.045em;
+  margin-bottom: var(--s-3);
+}
+
+.route-head p {
+  color: var(--ink-600);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+.section-title {
+  margin-bottom: var(--s-8);
+}
+
+.route-list {
+  --progress: 0;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2.75rem;
+}
+
+/* Trail: grey track + orange line that fills while you scroll */
+.route-list::before,
+.route-list::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px;
+}
+
+.route-list::before {
+  background: repeating-linear-gradient(to bottom, var(--snow-200) 0 10px, transparent 10px 18px);
+}
+
+.route-list::after {
+  background: linear-gradient(to bottom, var(--orange-500), #ff9a52);
+  transform-origin: top;
+  transform: scaleY(var(--progress));
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  gap: var(--s-6);
+  margin: 0 0 var(--s-24);
+  align-items: center;
+}
+
+.stage--last {
+  margin-bottom: 0;
+}
+
+/* Marker on the trail */
+.stage::before {
+  content: "";
+  position: absolute;
+  left: -2.45rem;
+  top: 0.6rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--snow-50);
+  border: 3px solid var(--ink-950);
+  box-shadow: 0 0 0 6px var(--snow-50);
+  z-index: 1;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.stage.is-passed::before {
+  background: var(--orange-500);
+  border-color: var(--orange-500);
+  transform: scale(1.15);
+}
+
+.stage-text {
+  max-width: 34rem;
+}
+
+.stage-no {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--orange-700);
+  margin-bottom: var(--s-2);
+}
+
+.stage h3 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.045em;
+  margin-bottom: var(--s-4);
+}
+
+.stage-text p {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: var(--ink-600);
+}
+
+.stage-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+}
+
+/* Photos */
+.shot {
+  margin: 0;
+}
+
+.shot img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--snow-100);
+  box-shadow: var(--shadow-sm);
+}
+
+.shot--wide img {
+  aspect-ratio: 3 / 2;
+}
+
+.shot figcaption {
+  text-align: left;
+}
+
+.stage-media--pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+}
+
+.stage-media--pair .shot:nth-child(2) {
+  margin-top: var(--s-12);
+}
+
+@media (min-width: 860px) {
+  .stage {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--s-12);
+  }
+
+  .stage--text,
+  .stage--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .stage--text .stage-text {
+    max-width: 46rem;
+  }
+}
+
+/* Horizontal gallery with scroll snap (swipe on phones, wheel/drag/keys on desktop) */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72vw, 19rem);
+  gap: var(--s-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 0 0 var(--s-4);
+  margin-right: calc(-1 * var(--s-4));
+  scrollbar-width: thin;
+  scrollbar-color: var(--orange-500) transparent;
+  border-radius: var(--radius);
+}
+
+.gallery .shot {
+  scroll-snap-align: start;
+}
+
+.gallery .shot--wide {
+  grid-column: span 2;
+}
+
+.gallery .shot img {
+  height: min(96vw, 25rem);
+  aspect-ratio: auto;
+}
+
+@media (min-width: 860px) {
+  .gallery {
+    grid-auto-columns: 18rem;
+    margin-right: 0;
+  }
+}
+
+.gallery .shot img {
+  transition: transform 0.6s var(--ease), filter 0.6s var(--ease);
+}
+
+.gallery .shot:hover img {
+  transform: scale(1.02);
+}
+
+/* Motion for the route (JS adds .js; nothing hidden without JS or with reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage .shot {
+    clip-path: inset(100% 0 0 0 round var(--radius));
+    transition: clip-path 1s var(--ease);
+  }
+
+  .js .stage.is-in .shot {
+    clip-path: inset(0 0 0 0 round var(--radius));
+  }
+
+  .js .stage.is-in .shot:nth-child(2) { transition-delay: 0.12s; }
+  .js .stage.is-in .shot:nth-child(3) { transition-delay: 0.24s; }
+  .js .stage.is-in .shot:nth-child(4) { transition-delay: 0.36s; }
+
+  .js .stage .stage-text {
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  }
+
+  .js .stage.is-in .stage-text {
+    opacity: 1;
+    transform: none;
+  }
+
+  .scroll-cue span {
+    animation: cue 1.6s var(--ease) infinite;
+  }
+}
+
+@keyframes cue {
+  0% { transform: translateY(-10px); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+/* Interests: two photos side by side */
+.photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+}
+
+@media (min-width: 860px) {
+  main > .card:has(> figure) > figure ~ p,
+  main > .card:has(> figure):nth-of-type(even) > figure ~ p,
+  main > .card:has(> figure) > .gallery {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  main > .card:has(> figure) > figure ~ p {
+    margin-top: var(--s-8);
+  }
+}
+
+.card .gallery {
+  margin-right: 0;
+}
+
+.photo-pair {
+  margin-top: var(--s-6);
 }

@@ -66,3 +66,71 @@
     observer.observe(el);
   });
 })();
+
+/* Home route: trail line fills while scrolling, stages slide in, hero photo drifts. */
+(function () {
+  "use strict";
+
+  var list = document.querySelector(".route-list");
+  if (!list) {
+    return;
+  }
+  var stages = Array.prototype.slice.call(list.querySelectorAll(".stage"));
+  var reduce =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var heroImg = document.querySelector(".hero-figure img");
+
+  function update() {
+    var rect = list.getBoundingClientRect();
+    var mid = window.innerHeight * 0.6;
+    var p = (mid - rect.top) / rect.height;
+    p = Math.max(0, Math.min(1, p));
+    list.style.setProperty("--progress", p.toFixed(4));
+    stages.forEach(function (s) {
+      s.classList.toggle("is-passed", s.getBoundingClientRect().top < mid);
+    });
+    if (heroImg && !reduce && window.scrollY < window.innerHeight * 1.5) {
+      heroImg.style.translate = "0 " + (window.scrollY * 0.08).toFixed(1) + "px";
+    }
+  }
+
+  var ticking = false;
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          update();
+          ticking = false;
+        });
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", update);
+  update();
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    stages.forEach(function (s) {
+      s.classList.add("is-in");
+    });
+    return;
+  }
+
+  document.documentElement.classList.add("js");
+  var io = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  stages.forEach(function (s) {
+    io.observe(s);
+  });
+})();
